@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS Fraud Check — Phishing & Scam Pattern Analyzer</title>
+  <meta name="description" content="Check suspicious SMS messages locally in your browser with direct 1930 cyber crime helpline and cybercrime.gov.in reporting links.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06090e">
+
+  <style>
+    :root {
+      --top-black: #06090e;
+      --hero-1: #041019;
+      --hero-2: #0a2a3b;
+      --hero-3: #104c5e;
+      --cyan: #22d3ee;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #cbd5e1;
+      --muted-dark: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: var(--top-black);
+      color: var(--white);
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .top-actions { display: flex; gap: 8px; }
+
+    .top-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .top-btn.helpline {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .top-btn.stop {
+      border-color: rgba(220, 38, 38, 0.7);
+      color: #fca5a5;
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 42%, rgba(34, 211, 238, 0.25), transparent 44%),
+        linear-gradient(130deg, var(--hero-1) 0%, var(--hero-2) 52%, var(--hero-3) 100%);
+      color: var(--white);
+      padding: 48px 20px 92px;
+      overflow: hidden;
+    }
+
+    .hero-shield {
+      position: absolute;
+      right: -35px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 320px;
+      height: 320px;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; }
+
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .divider-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 20px; }
+    .divider-line { height: 4px; width: 220px; max-width: 55vw; background: var(--white); }
+    .slashes { font-weight: 900; letter-spacing: 2px; transform: skewX(-20deg); }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+
+    .search-line {
+      max-width: 640px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+      padding-bottom: 8px;
+    }
+
+    .search-line:focus-within { border-bottom-color: var(--cyan); }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 0.96rem;
+      font-family: inherit;
+      resize: none;
+      min-height: 42px;
+      max-height: 140px;
+      outline: none;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      color: var(--white);
+      cursor: pointer;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn.listening {
+      border-color: var(--danger);
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.18);
+    }
+
+    .samples {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .white-section {
+      position: relative;
+      background: var(--white);
+      margin-top: -38px;
+      padding: 44px 20px 56px;
+      clip-path: polygon(0 38px, 66% 0, 100% 38px, 100% 100%, 0 100%);
+    }
+
+    .section-inner { max-width: 840px; margin: 0 auto; }
+
+    #resultCard {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--ok);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 30px;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .stop-alarm-btn {
+      background: var(--danger);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .progress-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar { height: 100%; width: 0%; transition: width 0.35s ease; }
+
+    .flag-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 26px 0 14px;
+      color: var(--ink);
+    }
+
+    .support-grid, .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .support-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .support-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .support-card p { font-size: 0.86rem; color: var(--muted-dark); line-height: 1.5; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+    .action-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: #0a2a3b;
+      color: var(--white);
+    }
+
+    .action-link.call { background: var(--danger); }
+
+    .graphic-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #071622;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .graphic-card svg { display: block; width: 100%; height: 170px; }
+
+    .graphic-caption {
+      padding: 12px 14px;
+      background: var(--white);
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+    }
+
+    .graphic-caption strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .graphic-caption span { font-size: 0.8rem; color: var(--muted-dark); }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--muted-dark);
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>SMS FRAUD CHECK</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true">
+        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+      </svg>
+    </div>
+    <div class="top-actions">
+      <a class="top-btn helpline" href="tel:1930">1930 HELPLINE</a>
+      <button id="topStopBtn" class="top-btn stop" type="button" onclick="stopSiren()">STOP SIREN</button>
+      <button class="top-btn" type="button" onclick="clearInput()">CLEAR</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-shield" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <circle cx="160" cy="160" r="138" stroke="rgba(34,211,238,0.22)" stroke-width="1.5" stroke-dasharray="10 8"/>
+      <path d="M160 48 L244 82 V154 C244 210 208 258 160 274 C112 258 76 210 76 154 V82 L160 48Z"
+            fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="3.5"/>
+      <rect x="134" y="148" width="52" height="44" rx="7" fill="rgba(34,211,238,0.28)" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M144 148 V134 C144 125 151 118 160 118 C169 118 176 125 176 134 V148"
+            stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="hero-inner">
+      <h1 class="hero-title">SMS FRAUD CHECK</h1>
+      <div class="divider-row">
+        <div class="divider-line"></div>
+        <div class="slashes">///</div>
+      </div>
+      <p class="hero-desc">
+        Paste or speak any suspicious SMS or payment alert. If a hack or scam already happened, call 1930 or report online at cybercrime.gov.in.
+      </p>
+
+      <label class="input-label" for="smsInput">PASTE OR SPEAK MESSAGE TEXT</label>
+      <div class="search-line">
+        <textarea id="smsInput" rows="1" placeholder="ENTER OR SPEAK THE MESSAGE..."></textarea>
+        <button id="micBtn" class="icon-btn" type="button" onclick="toggleMic()" aria-label="Voice Input" title="Speak message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" onclick="analyzeSms()" aria-label="Analyze Message" title="Analyze">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="samples">
+        <span>Samples:</span>
+        <button class="chip" type="button" onclick="loadDemo('scam')">Red: Fake UPI Refund</button>
+        <button class="chip" type="button" onclick="loadDemo('kyc')">Yellow: KYC Link</button>
+        <button class="chip" type="button" onclick="loadDemo('safe')">Green: Normal Bank SMS</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="white-section">
+    <div class="section-inner">
+
+      <div id="resultCard" role="region" aria-live="polite">
+        <div class="result-head">
+          <strong id="resultStatus">ANALYSIS RESULT</strong>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="riskBadge" class="badge">0%</span>
+            <button id="stopSirenBtn" class="stop-alarm-btn" type="button" onclick="stopSiren()">STOP SIREN</button>
+          </div>
+        </div>
+        <div class="progress-bg">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <ul id="flagList" class="flag-list"></ul>
+      </div>
+
+      <h2 class="section-title">CYBER CRIME HELPLINE (1930)</h2>
+      <div class="support-grid">
+        <div class="support-card">
+          <div>
+            <h3>National Cyber Crime Helpline</h3>
+            <p>Call 1930 to report financial fraud, UPI scams, or account hacking in India.</p>
+          </div>
+          <div class="action-row">
+            <a class="action-link call" href="tel:1930">Call 1930</a>
+          </div>
+        </div>
+
+        <div class="support-card">
+          <div>
+            <h3>National Cyber Crime Portal</h3>
+            <p>Register an official online complaint and track your acknowledgement ID.</p>
+          </div>
+          <div class="action-row">
+            <a class="action-link" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Open cybercrime.gov.in</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">CYBER DEFENSE VISUALS</h2>
+      <div class="gallery-grid">
+        <div class="graphic-card">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-Trust Shield">
+            <rect width="400" height="220" fill="#09364a"/>
+            <path d="M200 44 L254 68 V116 C254 154 230 184 200 196 C170 184 146 154 146 116 V68 Z" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-width="3"/>
+          </svg>
+          <div class="graphic-caption">
+            <strong>Zero-Trust Shield</strong>
+            <span>Flags links and credential requests.</span>
+          </div>
+        </div>
+        <div class="graphic-card">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voice & Audio Alert">
+            <rect width="400" height="220" fill="#0d2a42"/>
+            <circle cx="200" cy="110" r="46" stroke="#22d3ee" stroke-width="3" fill="none"/>
+            <circle cx="200" cy="110" r="20" fill="#22d3ee"/>
+          </svg>
+          <div class="graphic-caption">
+            <strong>Audio Feedback</strong>
+            <span>Continuous red siren with manual stop.</span>
+          </div>
+        </div>
+        <div class="graphic-card">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Threat Telemetry">
+            <rect width="400" height="220" fill="#0b3b3a"/>
+            <path d="M90 130 L150 95 L210 140 L270 78 L320 112" stroke="#2dd4bf" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="graphic-caption">
+            <strong>Local Telemetry</strong>
+            <span>Runs in browser with no server storage.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    Cyber helpline: 1930 • Official portal: cybercrime.gov.in • Pattern checker is educational only.
+  </footer>
+
+  <script>
+    const smsBox = document.getElementById("smsInput");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    let audioCtx = null;
+    let sirenTimer = null;
+    let sirenOsc = null;
+    let sirenGain = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playGreenTone() {
+      stopSiren();
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.34);
+    }
+
+    function startRedSiren() {
+      stopSiren();
+      const ctx = getAudioCtx();
+      sirenOsc = ctx.createOscillator();
+      sirenGain = ctx.createGain();
+      sirenOsc.type = "sawtooth";
+      sirenGain.gain.value = 0.09;
+      sirenOsc.connect(sirenGain);
+      sirenGain.connect(ctx.destination);
+      sirenOsc.start();
+
+      let high = true;
+      const sweep = () => {
+        if (!sirenOsc || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        sirenOsc.frequency.exponentialRampToValueAtTime(high ? 1150 : 580, now + 0.42);
+        high = !high;
+      };
+      sweep();
+      sirenTimer = setInterval(sweep, 450);
+
+      document.getElementById("stopSirenBtn").style.display = "inline-block";
+      document.getElementById("topStopBtn").style.display = "inline-block";
+    }
+
+    function stopSiren() {
+      if (sirenTimer) { clearInterval(sirenTimer); sirenTimer = null; }
+      if (sirenOsc) { try { sirenOsc.stop(); sirenOsc.disconnect(); } catch (e) {} sirenOsc = null; }
+      document.getElementById("stopSirenBtn").style.display = "none";
+      document.getElementById("topStopBtn").style.display = "none";
+    }
+
+    function toggleMic() {
+      const btn = document.getElementById("micBtn");
+      if (!SpeechRec) {
+        alert("Mic speech recognition is not supported in this browser. Please paste text.");
+        return;
+      }
+      if (isListening && recognition) { recognition.stop(); return; }
+      recognition = new SpeechRec();
+      recognition.lang = "en-IN";
+      recognition.interimResults = false;
+      recognition.onstart = () => { isListening = true; btn.classList.add("listening"); };
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        smsBox.value = (smsBox.value ? smsBox.value + " " : "") + transcript;
+        analyzeSms();
+      };
+      recognition.onend = () => { isListening = false; btn.classList.remove("listening"); };
+      recognition.onerror = () => { isListening = false; btn.classList.remove("listening"); };
+      recognition.start();
+    }
+
+    function loadDemo(type) {
+      if (type === "scam") {
+        smsBox.value = "Rs 5,500 credited by mistake. Urgent refund! Click http://bit.ly/3refund and enter UPI PIN.";
+      } else if (type === "kyc") {
+        smsBox.value = "Alert: Account will be blocked today. Update KYC at tinyurl.com/kyc-verify";
+      } else {
+        smsBox.value = "Your A/c XX4321 is debited by Rs 250.00 on 27-Dec-26. Ref No 636120045912. Avl Bal Rs 2,140.00.";
+      }
+      analyzeSms();
+    }
+
+    function clearInput() {
+      stopSiren();
+      smsBox.value = "";
+      document.getElementById("resultCard").style.display = "none";
+    }
+
+    function analyzeSms() {
+      const raw = smsBox.value.trim();
+      if (!raw) { alert("Please paste or speak a message first."); return; }
+
+      const t = raw.toLowerCase();
+      let score = 0;
+      const flags = [];
+
+      if (/(bit\.ly|tinyurl|cutt\.ly|rb\.gy|t\.co|shorturl)/.test(t)) {
+        score += 35; flags.push("Shortened URL detected.");
+      } else if (/(http:\/\/|https:\/\/|www\.|\.apk|\.xyz|\.top|\.vip)/.test(t)) {
+        score += 20; flags.push("External link detected.");
+      }
+
+      if (/(otp|pin|upi pin|mpin|cvv|password|kyc|block|suspend)/.test(t)) {
+        score += 35; flags.push("Credential, KYC, or suspension wording found.");
+      }
+
+      if (/(urgent|immediately|mistake|refund|lottery|prize|cashback|winner)/.test(t)) {
+        score += 20; flags.push("Urgency, refund, or reward pressure detected.");
+      }
+
+      const money = /(rs\.?|inr|₹|credited|debited|rupees)/.test(t);
+      const ref = /(ref|utr|txn|avl bal)/.test(t);
+      if (money && !ref) {
+        score += 10; flags.push("Payment wording without clear Ref/UTR or balance.");
+      }
+
+      score = Math.min(score, 100);
+      const list = document.getElementById("flagList");
+      list.innerHTML = "";
+      if (!flags.length) {
+        const li = document.createElement("li");
+        li.textContent = "No common phishing cues found. Still verify inside your official app.";
+        list.appendChild(li);
+      } else {
+        flags.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          list.appendChild(li);
+        });
+      }
+
+      let color = "#16a34a";
+      let label = "GREEN — LOW RISK";
+      if (score >= 60) { color = "#dc2626"; label = "RED — HIGH RISK (SIREN ACTIVE)"; startRedSiren(); }
+      else if (score >= 25) { color = "#d97706"; label = "YELLOW — SUSPICIOUS"; stopSiren(); }
+      else { playGreenTone(); }
+
+      const card = document.getElementById("resultCard");
+      const status = document.getElementById("resultStatus");
+      const badge = document.getElementById("riskBadge");
+      const bar = document.getElementById("progressBar");
+
+      card.style.display = "block";
+      card.style.borderLeftColor = color;
+      status.textContent = label;
+      status.style.color = color;
+      badge.textContent = `Risk: ${score}%`;
+      badge.style.background = color;
+      bar.style.width = `${score}%`;
+      bar.style.background = color;
+    }
+  </script>
+</body>
+</html>
